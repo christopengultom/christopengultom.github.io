@@ -1,0 +1,220 @@
+/* Situs pribadi — dibangun dengan design system Wynstelle. Semua nilai berasal dari tokens.json Wynstelle. */
+@font-face { font-family: "Archivo"; src: url("fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/Archivo-Variable-Italic.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Variable.woff2") format("woff2"); font-weight: 100 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Variable-Italic.woff2") format("woff2"); font-weight: 100 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-Variable.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+
+:root {
+  --kertas: #F6F1E7; --kertas-2: #EDE5D6; --kertas-3: #FFFCF6;
+  --tinta: #14313B; --tinta-lembut: #4E5F63; --garis: #D8CFBE; --garis-tegas: #7E7A6C;
+  --samudra: #14313B; --on-samudra: #F6F1E7; --teluk: #1E6B72; --on-teluk: #F6F1E7;
+  --buih: #A8D4CE; --bata: #C8582F; --bata-tua: #A94B26; --on-bata: #F6F1E7;
+  --kunyit: #E9A83A; --on-kunyit: #14313B;
+  --positif: var(--teluk); --waspada: #8A5A0B; --negatif: #A3361F; --fokus: var(--teluk);
+  --font-judul: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --ruang-1: 4px; --ruang-2: 8px; --ruang-3: 12px; --ruang-4: 16px; --ruang-6: 24px; --ruang-8: 32px; --ruang-12: 48px; --ruang-20: 80px;
+  --siku: 0px; --radius-kecil: 4px; --radius-sedang: 10px; --radius-daun: 22px;
+  --letak: cubic-bezier(.3, .7, .4, 1);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kertas: #0F232A; --kertas-2: #163039; --kertas-3: #1B3942;
+    --tinta: #F1EADC; --tinta-lembut: #B3BDB8; --garis: #2B4750; --garis-tegas: #6A858A;
+    --samudra: #234A55; --on-samudra: #F1EADC; --teluk: #62B7B0; --on-teluk: #0F232A;
+    --buih: #3A6F6C; --bata: #EC8A60; --bata-tua: #EC8A60; --on-bata: #0F232A;
+    --kunyit: #F0BD5C; --on-kunyit: #14313B;
+    --waspada: var(--kunyit); --negatif: #F29A86; --fokus: var(--kunyit);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--kertas); color: var(--tinta); font-family: var(--font-sans); font-size: 16px; line-height: 26px; -webkit-font-smoothing: antialiased; }
+a { color: var(--teluk); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.lewati { position: absolute; left: -999px; top: 0; }
+.lewati:focus { left: var(--ruang-4); top: var(--ruang-4); background: var(--kertas-3); padding: var(--ruang-2) var(--ruang-4); z-index: 10; }
+
+.wadah { max-width: 1200px; margin: 0 auto; padding-left: var(--ruang-6); padding-right: var(--ruang-6); }
+
+/* Header: tanda di kiri, menu, satu pita tenang di bawah */
+.kepala { background: var(--kertas); }
+.kepala__baris { display: flex; align-items: center; justify-content: space-between; gap: var(--ruang-6); padding-top: var(--ruang-4); padding-bottom: var(--ruang-4); flex-wrap: wrap; }
+.merek { display: inline-flex; align-items: center; gap: var(--ruang-3); text-decoration: none; color: var(--tinta); }
+.tanda { display: grid; grid-template-columns: repeat(2, auto); width: max-content; }
+.merek span { font-family: var(--font-judul); font-size: 22px; line-height: 28px; font-weight: 750; font-stretch: 88%; letter-spacing: -.02em; }
+.menu { display: flex; flex-wrap: wrap; gap: var(--ruang-1); margin: 0; padding: 0; list-style: none; }
+.menu a { display: block; padding: var(--ruang-2) var(--ruang-3); border-radius: var(--radius-sedang); color: var(--tinta); text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 500; transition: background-color 160ms ease; }
+.menu a:hover { background: var(--kertas-2); }
+.menu a[aria-current="page"] { color: var(--teluk); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.pita { display: block; width: 100%; height: 48px; overflow: hidden; }
+.pita svg { display: block; height: 48px; width: auto; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 384px); gap: var(--ruang-12); align-items: center; padding-top: var(--ruang-20); padding-bottom: var(--ruang-20); }
+.hero__pola { overflow: hidden; }
+.hero__pola svg { display: block; width: 100%; height: auto; }
+.lead { margin: var(--ruang-4) 0 0; font-size: 18px; line-height: 30px; color: var(--tinta-lembut); max-width: 60ch; }
+.aksi { display: flex; gap: var(--ruang-3); flex-wrap: wrap; align-items: center; margin-top: var(--ruang-8); }
+.kisi-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ruang-6); }
+.kartu .motif { margin-bottom: var(--ruang-2); }
+.kartu__isi-kecil { margin: 0; font-size: 14px; line-height: 20px; color: var(--tinta-lembut); }
+.label-atas { margin: 0 0 var(--ruang-3); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-lembut); }
+.display { margin: 0; font-family: var(--font-judul); font-size: 72px; line-height: 72px; font-weight: 750; font-stretch: 88%; letter-spacing: -.03em; text-wrap: balance; }
+.judul-1 { margin: 0; font-family: var(--font-judul); font-size: 44px; line-height: 48px; font-weight: 700; font-stretch: 88%; letter-spacing: -.02em; }
+.judul-2 { margin: 0; font-family: var(--font-judul); font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -.015em; }
+.kutipan { margin: var(--ruang-4) 0 0; font-family: var(--font-sans); font-style: italic; font-size: 22px; line-height: 32px; font-weight: 400; color: var(--tinta-lembut); max-width: 40ch; }
+.badan-besar { font-size: 18px; line-height: 30px; max-width: 66ch; }
+.lembut { color: var(--tinta-lembut); }
+
+/* Profil */
+.profil { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--ruang-6); align-items: start; padding: var(--ruang-6); background: var(--kertas-3); border: 1px solid var(--garis); border-radius: var(--radius-daun) var(--radius-kecil) var(--radius-daun) var(--radius-kecil); }
+.profil img { width: 96px; height: 96px; display: block; }
+.profil h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.profil p { margin: var(--ruang-1) 0 0; }
+.tautan-profil { display: flex; flex-wrap: wrap; gap: var(--ruang-2) var(--ruang-6); margin: var(--ruang-4) 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; }
+.tautan-profil .data { font-family: var(--font-mono); color: var(--tinta-lembut); }
+
+/* Bagian */
+.bagian { padding-top: var(--ruang-12); padding-bottom: var(--ruang-12); }
+.bagian__kepala { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ruang-4); margin-bottom: var(--ruang-6); flex-wrap: wrap; }
+.halaman-kepala { padding-top: var(--ruang-12); padding-bottom: var(--ruang-8); }
+.halaman-kepala p { margin: var(--ruang-4) 0 0; }
+
+/* Kartu — sudut daun */
+.tumpuk { display: grid; gap: var(--ruang-6); }
+.kisi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ruang-6); }
+.kartu { display: flex; flex-direction: column; gap: var(--ruang-2); padding: var(--ruang-6); background: var(--kertas-3); color: var(--tinta); border: 1px solid var(--garis); border-radius: var(--radius-daun) var(--radius-kecil) var(--radius-daun) var(--radius-kecil); }
+.kartu--alat { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: var(--ruang-6); align-items: start; }
+.kartu--alat > .kartu__isi-alat { display: flex; flex-direction: column; gap: var(--ruang-2); }
+.kartu--tautan { text-decoration: none; transition: transform 240ms var(--letak), border-color 240ms ease; }
+.kartu--tautan:hover { transform: translateY(-3px) rotate(-.4deg); border-color: var(--garis-tegas); }
+.kartu__atas { margin: 0; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-lembut); }
+.kartu__judul { margin: 0; font-family: var(--font-judul); font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -.015em; }
+.kartu__isi { margin: 0; color: var(--tinta-lembut); max-width: 66ch; }
+.kartu__kaki { margin-top: var(--ruang-3); padding-top: var(--ruang-3); border-top: 1px solid var(--garis); display: flex; gap: var(--ruang-2) var(--ruang-4); flex-wrap: wrap; align-items: center; font-size: 14px; line-height: 20px; }
+.motif { display: block; flex: none; }
+
+/* Label */
+.label { display: inline-flex; align-items: center; gap: var(--ruang-1); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: var(--ruang-1) var(--ruang-2); border-radius: var(--radius-kecil); background: var(--kertas-2); color: var(--tinta); }
+.label--buih { background: var(--buih); color: var(--tinta); }
+.label--kunyit { background: var(--kunyit); color: var(--on-kunyit); }
+
+/* Tombol */
+.tombol { font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; display: inline-flex; align-items: center; gap: var(--ruang-2); padding: 10px var(--ruang-4); border-radius: var(--radius-sedang); border: 1.5px solid transparent; text-decoration: none; cursor: pointer; transition: transform 160ms var(--letak), background-color 160ms ease; }
+.tombol:active { transform: translateY(1px); }
+.tombol--utama { background: var(--samudra); color: var(--on-samudra); }
+.tombol--utama:hover { background: var(--teluk); color: var(--on-teluk); }
+.tombol--aksen { background: var(--bata-tua); color: var(--on-bata); }
+.tombol--aksen:hover { background: var(--samudra); color: var(--on-samudra); }
+.tombol--tenang { background: transparent; color: var(--tinta); border-color: var(--garis-tegas); }
+.tombol--tenang:hover { background: var(--kertas-2); }
+.tombol--besar { font-size: 16px; padding: 14px var(--ruang-6); }
+.tombol--teks { padding-left: var(--ruang-1); padding-right: var(--ruang-1); color: var(--teluk); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+
+/* Layar kosong: satu motif besar + satu kalimat */
+.kosong { display: grid; justify-items: start; gap: var(--ruang-4); padding: var(--ruang-12) 0 var(--ruang-20); }
+.kosong p { margin: 0; max-width: 52ch; }
+
+/* CV */
+.cv { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--ruang-12); }
+.cv h2 { margin: var(--ruang-8) 0 var(--ruang-3); font-size: 20px; line-height: 28px; font-weight: 600; color: var(--teluk); }
+.cv h2:first-child { margin-top: 0; }
+.cv ul { margin: 0; padding-left: 1.1em; }
+.cv .data { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; color: var(--tinta-lembut); }
+
+/* Kaki: satu pita tenang selebar layar, lalu baris kecil */
+.kaki { margin-top: var(--ruang-20); }
+.kaki__isi { display: flex; justify-content: space-between; align-items: center; gap: var(--ruang-4) var(--ruang-6); flex-wrap: wrap; padding-top: var(--ruang-4); padding-bottom: var(--ruang-6); font-size: 14px; line-height: 20px; color: var(--tinta-lembut); }
+.kaki__isi p { margin: 0; }
+.kaki__isi ul { display: flex; gap: var(--ruang-4); margin: 0; padding: 0; list-style: none; }
+.data { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; padding-top: var(--ruang-12); padding-bottom: var(--ruang-12); gap: var(--ruang-8); }
+  .display { margin: 0; font-family: var(--font-judul); font-size: 72px; line-height: 72px; font-weight: 750; font-stretch: 88%; letter-spacing: -.03em; text-wrap: balance; }
+  .judul-1 { margin: 0; font-family: var(--font-judul); font-size: 44px; line-height: 48px; font-weight: 700; font-stretch: 88%; letter-spacing: -.02em; }
+  .kisi, .cv { grid-template-columns: 1fr; }
+  .wadah { padding-left: var(--ruang-4); padding-right: var(--ruang-4); }
+}
+@media (max-width: 600px) {
+  .profil, .kartu--alat { grid-template-columns: 1fr; row-gap: var(--ruang-4); }
+  .kisi-4 { grid-template-columns: 1fr; }
+  .display { font-size: 40px; line-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tombol, .kartu--tautan { transition: none; }
+  .kartu--tautan:hover { transform: none; }
+}
+
+/* ---------- Portofolio (mengikuti ContohPortofolio Wynstelle) ---------- */
+.kepala__kanan { display: flex; align-items: center; gap: var(--ruang-4); flex-wrap: wrap; }
+.tombol--kecil { padding: 6px var(--ruang-3); border-radius: var(--radius-kecil); }
+.pf-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 432px); gap: var(--ruang-12); align-items: end; padding-top: var(--ruang-12); padding-bottom: var(--ruang-20); }
+.pf-hero .display { margin: var(--ruang-3) 0 var(--ruang-6); font-size: 80px; line-height: 78px; }
+.pf-blok { overflow: hidden; border-radius: var(--radius-daun) 0 var(--radius-daun) 0; }
+.pf-blok svg { display: block; width: 100%; height: auto; }
+.kasus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ruang-12) var(--ruang-6); }
+.kasus__item { display: grid; gap: var(--ruang-4); align-content: start; color: inherit; text-decoration: none; }
+.kasus__gambar { height: 220px; display: grid; place-items: center; border-radius: var(--radius-daun) var(--radius-kecil) var(--radius-daun) var(--radius-kecil); overflow: hidden; }
+.latar-samudra { background: var(--samudra); } .latar-teluk { background: var(--teluk); } .latar-buih { background: var(--buih); } .latar-bata { background: var(--bata); }
+.meta { display: flex; gap: var(--ruang-2); flex-wrap: wrap; }
+.kasus__item p { margin: 0; }
+.hasil { display: flex; gap: var(--ruang-8); flex-wrap: wrap; padding-top: var(--ruang-4); border-top: 1px solid var(--garis); }
+.stat { display: grid; gap: var(--ruang-1); }
+.stat p { margin: 0; }
+.stat__label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--tinta-lembut); }
+.stat__nilai { font-family: var(--font-mono); font-size: 40px; line-height: 44px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat__satuan { font-size: 16px; color: var(--tinta-lembut); letter-spacing: 0; }
+.dampak { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ruang-6); background: var(--kertas-2); padding: var(--ruang-8); border-radius: var(--radius-daun) var(--radius-kecil) var(--radius-daun) var(--radius-kecil); }
+.foto { display: block; width: 100%; height: auto; border-radius: var(--radius-daun) var(--radius-kecil) var(--radius-daun) var(--radius-kecil); }
+.keterangan { margin: var(--ruang-2) 0 0; font-size: 14px; line-height: 20px; color: var(--tinta-lembut); }
+.tentang { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: var(--ruang-12); align-items: start; }
+.tentang p { margin: 0 0 var(--ruang-4); max-width: 66ch; }
+.kontak { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ruang-6); margin: var(--ruang-6) 0 0; padding: var(--ruang-6) 0 0; border-top: 1px solid var(--garis); list-style: none; }
+.kontak li { display: grid; gap: var(--ruang-1); min-width: 0; }
+.kontak a { overflow-wrap: anywhere; }
+
+/* Halaman proyek: studi kasus berurutan */
+.studi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--ruang-12); padding: var(--ruang-12) 0; border-top: 1px solid var(--garis); }
+.studi h2 { margin: var(--ruang-2) 0 var(--ruang-4); }
+.studi h3 { margin: var(--ruang-6) 0 var(--ruang-2); font-size: 20px; line-height: 28px; font-weight: 600; }
+.studi ul { margin: 0; padding-left: 1.1em; }
+.studi li { margin-bottom: var(--ruang-2); }
+.studi__sisi { display: grid; gap: var(--ruang-6); align-content: start; }
+.daftar-data { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--ruang-2) var(--ruang-4); margin: 0; font-size: 14px; line-height: 20px; }
+.daftar-data dt { font-size: 12px; line-height: 20px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-lembut); }
+.daftar-data dd { margin: 0; }
+
+/* CV */
+.cv__bagian { margin-bottom: var(--ruang-8); }
+.cv__item { padding: var(--ruang-4) 0; border-bottom: 1px solid var(--garis); }
+.cv__item:last-child { border-bottom: 0; }
+.cv__kepala { display: flex; justify-content: space-between; gap: var(--ruang-2) var(--ruang-4); flex-wrap: wrap; align-items: baseline; }
+.cv__kepala h3 { margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; }
+.cv__org { margin: 0; color: var(--tinta-lembut); font-size: 14px; line-height: 20px; }
+.cv__item ul { margin: var(--ruang-2) 0 0; }
+.cv__item li { margin-bottom: var(--ruang-1); }
+.cv__sisi { display: grid; gap: var(--ruang-6); align-content: start; }
+.cv__sisi h2 { margin-top: 0; }
+.cv__sisi ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--ruang-2); font-size: 14px; line-height: 20px; }
+.tag-daftar { display: flex; flex-wrap: wrap; gap: var(--ruang-2); }
+
+@media (max-width: 860px) {
+  .pf-hero, .tentang, .studi { grid-template-columns: 1fr; }
+  .pf-hero .display { font-size: 52px; line-height: 54px; }
+  .pf-blok { max-width: 432px; }
+  .kasus { grid-template-columns: 1fr; }
+  .dampak { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kontak { grid-template-columns: 1fr; }
+  .tentang .foto { max-width: 320px; }
+}
+@media (max-width: 600px) {
+  .pf-hero .display { font-size: 40px; line-height: 42px; }
+  .stat__nilai { font-size: 32px; line-height: 36px; }
+  .dampak { padding: var(--ruang-6); }
+}
